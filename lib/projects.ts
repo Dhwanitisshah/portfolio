@@ -16,6 +16,8 @@ export type Project = {
   github: string;
   /** `null` when there is nothing deployed to link to. */
   demo: string | null;
+  /** Short caveat shown beside the demo link, e.g. a slow cold start. */
+  demoNote?: string;
   /** Preview in `public/assets`; the card renders without one if absent. */
   image?: string | null;
   status: ProjectStatus;
@@ -85,6 +87,7 @@ export const PROJECTS: Project[] = [
     ],
     github: "https://github.com/Dhwanitisshah/satark",
     demo: "https://satark-1tnt.onrender.com",
+    demoNote: "may take ~30s to wake up",
     status: "Deployed",
     image: "/assets/satark-preview.jpg",
   },

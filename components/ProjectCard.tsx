@@ -93,6 +93,10 @@ export default function ProjectCard({ project }: { project: Project }) {
             </a>
           )}
 
+          {project.demo && project.demoNote && (
+            <span className="text-xs text-muted">{project.demoNote}</span>
+          )}
+
           <a
             href={project.github}
             target="_blank"

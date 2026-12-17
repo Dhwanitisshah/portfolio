@@ -2,7 +2,7 @@
 
 A clean, professional portfolio positioned for startup founders, early-stage
 companies, and freelance clients. Soft and sophisticated: light pastels, calm
-typography, no motion.
+typography, minimal motion.
 
 ## Stack
 
@@ -39,12 +39,12 @@ Open http://localhost:3000.
 
 ```
 components/     Reusable UI (Header, Footer, Button, Hero, About, Experience,
-                Projects, ProjectCard, Skills, ScrollToTop)
+                Projects, ProjectCard, Leadership, Skills, ScrollToTop)
 lib/            constants.ts (tokens, metadata, nav), projects.ts, skills.ts,
-                experience.ts, useReveal.ts, fonts.ts, utils.ts
+                experience.ts, leadership.ts, useReveal.ts, fonts.ts, utils.ts
 pages/          Routes (Pages Router); _app.tsx holds the global chrome
 public/         favicon.svg, robots.txt, sitemap.xml
-public/assets/  resume.pdf and other downloads
+public/assets/  Dhwanit-Shah-Resume.pdf and other downloads
 styles/         globals.css — base styles only
 ```
 
@@ -74,8 +74,8 @@ Defined in `tailwind.config.ts` and mirrored in `lib/constants.ts`.
 | Border | `#E0E0E0` | `border` |
 | Text primary | `#1A1A1A` | `ink` |
 | Text secondary | `#4A4A4A` | `muted` |
-| Accent primary (sage) | `#6B8E73` | `sage` |
-| Accent primary, hover | `#5A7A62` | `sage-dark` |
+| Accent primary (sage) | `#557760` | `sage` |
+| Accent primary, hover | `#46654F` | `sage-dark` |
 | Accent secondary (warm brown) | `#8B7355` | `clay` |
 | Accent secondary, hover | `#725E46` | `clay-dark` |
 
@@ -115,8 +115,8 @@ JS.
 Each project in `lib/projects.ts` names a screenshot under `public/assets`.
 `getStaticProps` in `pages/index.tsx` checks the filesystem at build time and
 drops the reference when the file is absent, so a card with no screenshot
-renders the `[Screenshot coming soon]` placeholder — the browser never requests
-a file that 404s and then reflows the card. Drop the image in and rebuild to
+simply renders without a media area — the browser never requests a file that
+404s and then reflows the card. Drop the image in and rebuild to
 show it.
 
 ## Deployment

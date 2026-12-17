@@ -4,10 +4,16 @@ import path from "node:path";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
+import Leadership from "@/components/Leadership";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import { SOCIAL_LINKS } from "@/lib/constants";
-import { PROJECTS, type Project } from "@/lib/projects";
+import {
+  MORE_PROJECTS,
+  PROJECTS,
+  type MoreProject,
+  type Project,
+} from "@/lib/projects";
 import { useReveal } from "@/lib/useReveal";
 
 /** Hairline between sections, aligned to the page container. */
@@ -27,7 +33,13 @@ function displayHref(href: string) {
     .replace(/\/$/, "");
 }
 
-export default function Home({ projects }: { projects: Project[] }) {
+export default function Home({
+  projects,
+  moreProjects,
+}: {
+  projects: Project[];
+  moreProjects: MoreProject[];
+}) {
   const register = useReveal();
 
   return (
@@ -41,7 +53,10 @@ export default function Home({ projects }: { projects: Project[] }) {
       <Experience />
       <SectionDivider />
 
-      <Projects projects={projects} />
+      <Projects projects={projects} moreProjects={moreProjects} />
+      <SectionDivider />
+
+      <Leadership />
       <SectionDivider />
 
       <Skills />
@@ -53,7 +68,7 @@ export default function Home({ projects }: { projects: Project[] }) {
           ref={register}
           className="reveal mx-auto w-full max-w-content px-5 sm:px-8"
         >
-          <div className="max-w-[780px]">
+          <div className="max-w-[960px]">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sage">
               Contact
             </p>
@@ -62,7 +77,7 @@ export default function Home({ projects }: { projects: Project[] }) {
               Get In Touch
             </h2>
 
-            <p className="mt-4 text-base leading-[1.8] text-muted">
+            <p className="mt-4 max-w-[640px] text-base leading-[1.8] text-muted">
               Open to internship and freelance opportunities. Reach out via
               email or LinkedIn.
             </p>
@@ -103,18 +118,24 @@ export default function Home({ projects }: { projects: Project[] }) {
 
 /**
  * Resolve preview images against `public/` at build time. A project whose
- * screenshot has not been added yet renders the placeholder without the
- * browser first requesting a file that 404s and then reflowing the card.
+ * screenshot has not been added yet renders without one, and the browser never
+ * requests a file that 404s and then reflows the card.
  */
+function existingImage(image?: string | null) {
+  return image && fs.existsSync(path.join(process.cwd(), "public", image))
+    ? image
+    : null;
+}
+
 export function getStaticProps() {
   const projects: Project[] = PROJECTS.map((project) => ({
     ...project,
-    image:
-      project.image &&
-      fs.existsSync(path.join(process.cwd(), "public", project.image))
-        ? project.image
-        : null,
+    image: existingImage(project.image),
+  }));
+  const moreProjects: MoreProject[] = MORE_PROJECTS.map((project) => ({
+    ...project,
+    image: existingImage(project.image),
   }));
 
-  return { props: { projects } };
+  return { props: { projects, moreProjects } };
 }

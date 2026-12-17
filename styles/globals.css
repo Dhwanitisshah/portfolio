@@ -62,7 +62,7 @@
 
   /* Visible only for keyboard users, never on mouse click. */
   :focus-visible {
-    outline: 2px solid #6b8e73;
+    outline: 2px solid #557760;
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -85,7 +85,7 @@
 
 @layer components {
   /* Scroll reveal. `is-visible` is added by IntersectionObserver in
-     `Projects.tsx`; the no-JS fallback lives in `_document.tsx`. */
+     `lib/useReveal.ts`; the no-JS fallback lives in `_document.tsx`. */
   .reveal {
     opacity: 0;
     transform: translateY(16px);
@@ -97,5 +97,12 @@
   .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  @media print {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 }

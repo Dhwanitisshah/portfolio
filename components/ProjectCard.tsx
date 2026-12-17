@@ -9,22 +9,17 @@ import type { Project, ProjectStatus } from "@/lib/projects";
  * Class strings are written out in full so Tailwind can find them.
  */
 const STATUS_STYLES: Record<ProjectStatus, string> = {
-  Production: "bg-[#e8f5e9] text-[#2e7d32]",
+  "Production-ready": "bg-[#e8f5e9] text-[#2e7d32]",
   Deployed: "bg-[#e3f2fd] text-[#1565c0]",
-  "In Progress": "bg-[#fff8e1] text-[#f57f17]",
+  "In Progress": "bg-[#fff8e1] text-[#b45309]",
   "Research Paper in Progress": "bg-[#f3e5f5] text-[#6a1b9a]",
 };
 
-const LINK_CLASSES =
-  "text-sage underline-offset-4 transition-colors duration-150 hover:text-sage-dark hover:underline";
-
-function MediaPlaceholder() {
-  return (
-    <div className="flex h-40 items-center justify-center border-b border-border bg-background text-sm text-muted">
-      [Screenshot coming soon]
-    </div>
-  );
-}
+/** Shared with the compact cards in `Projects.tsx`. */
+export const PRIMARY_LINK_CLASSES =
+  "inline-flex items-center gap-1.5 rounded-md bg-sage px-3.5 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-sage-dark";
+export const SECONDARY_LINK_CLASSES =
+  "inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-sage hover:text-sage";
 
 export default function ProjectCard({ project }: { project: Project }) {
   // Preview images are optional and may not be in `public/assets` yet; falling
@@ -33,23 +28,21 @@ export default function ProjectCard({ project }: { project: Project }) {
   const showImage = Boolean(project.image) && !imageFailed;
 
   return (
-    <article className="overflow-hidden rounded-lg border border-border bg-surface transition-[border-color,box-shadow] duration-200 hover:border-sage hover:shadow-lift">
-      {showImage ? (
-        <div className="relative h-[200px] w-full border-b border-border">
+    <article className="group overflow-hidden rounded-lg border border-border bg-surface transition-[border-color,box-shadow] duration-200 hover:border-sage hover:shadow-lift">
+      {showImage && (
+        <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-border bg-background">
           <Image
             src={project.image as string}
             alt={`${project.title} preview`}
             fill
-            sizes="(max-width: 820px) 100vw, 780px"
-            className="object-cover"
+            sizes="(max-width: 1000px) 100vw, 960px"
+            className="object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]"
             onError={() => setImageFailed(true)}
           />
         </div>
-      ) : (
-        <MediaPlaceholder />
       )}
 
-      <div className="px-8 py-7">
+      <div className="px-5 py-6 sm:px-8 sm:py-7">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <span
             className={`rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_STYLES[project.status]}`}
@@ -61,7 +54,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         <h3 className="mt-4 text-xl font-bold text-ink">{project.title}</h3>
 
-        <p className="mt-2 text-base leading-[1.7] text-muted">
+        <p className="mt-2 max-w-[72ch] text-base leading-[1.7] text-muted">
           {project.description}
         </p>
 
@@ -87,28 +80,28 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={LINK_CLASSES}
-          >
-            GitHub <span aria-hidden="true">→</span>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           {project.demo && (
             <a
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className={LINK_CLASSES}
+              className={PRIMARY_LINK_CLASSES}
             >
-              Live Demo <span aria-hidden="true">→</span>
+              Live Demo <span aria-hidden="true">↗</span>
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           )}
+
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={SECONDARY_LINK_CLASSES}
+          >
+            Code on GitHub <span aria-hidden="true">↗</span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </article>

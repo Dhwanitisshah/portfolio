@@ -27,8 +27,8 @@ const config: Config = {
         muted: "#4A4A4A",
         /** Accent primary — links, hovers, active states. */
         sage: {
-          DEFAULT: "#6B8E73",
-          dark: "#5A7A62",
+          DEFAULT: "#557760",
+          dark: "#46654F",
           light: "#B5C7B9",
           tint: "#E8EEE9",
         },

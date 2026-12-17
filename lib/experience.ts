@@ -8,39 +8,40 @@ export type ExperienceEntry = {
   bullets: string[];
 };
 
+/** Reverse-chronological: most recent first. */
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    role: "Research & Engineering Intern",
-    company: "NTPC Limited",
-    companyDescription: "India's largest power generation company",
-    period: "Jun 2025 – Nov 2025",
-    type: "Internship",
+    role: "Co-founder & Chief Information Officer (CIO)",
+    company: "GreenFlag",
+    // Under a non-compete: never describe the product, features or stack.
+    companyDescription: "Early-stage startup",
+    period: "Jul 2026 – Present",
+    type: "Remote",
     bullets: [
-      "Conducted data analysis and process optimisation on operational datasets using Python automation",
-      "Delivered reproducible reporting pipelines that streamlined engineering workflows",
+      "Lead technical architecture and engineering decisions",
     ],
   },
   {
-    role: "Product & Engineering Intern",
-    company: "D.R.E.A.M. Labs",
+    role: "Web Development & Business Development Intern",
+    company: "D.R.E.A.M AI Labs",
     companyDescription: "Early-stage product studio",
-    period: "May 2026 – Present",
+    period: "May 2026 – Aug 2026",
     type: "Internship",
     bullets: [
+      "Built websites and web apps for clients, and ran client outreach",
       "Developed sales playbooks and product framing for a website-building SaaS",
       "Reframed a product spec into SiteSignal — a web presence intelligence platform",
     ],
   },
   {
-    role: "Chief Information Officer (CIO)",
-    company: "GreenFlag",
-    companyDescription:
-      "India-first dating app focused on verified profiles and intentional connections",
-    period: "Jul 2026 – Present",
-    type: "Full-time",
+    role: "Research Intern",
+    company: "NTPC Limited",
+    companyDescription: "India's largest power generation company",
+    period: "Jun 2025 – Nov 2025",
+    type: "Internship",
     bullets: [
-      "Lead all technical decisions — architecture, engineering roadmap, DPDP Act compliance, and AI safety layers",
-      "Stack: NestJS backend, React Native/Expo client, Supabase",
+      "Researched green hydrogen production routes as part of NTPC's clean-energy initiatives",
+      "Contributed to a Smart India Hackathon project on hydrogen production",
     ],
   },
 ];

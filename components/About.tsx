@@ -5,7 +5,7 @@ const QUICK_FACTS = [
   { label: "University", value: "Bharati Vidyapeeth (DU), Pune" },
   { label: "Year", value: "2023 – 2027" },
   { label: "CGPA", value: "8.9 / 10" },
-  { label: "Current", value: "CIO at GreenFlag" },
+  { label: "Current", value: "Co-founder & CIO, GreenFlag" },
   { label: "SIH", value: "2024 Winner" },
 ];
 
@@ -21,7 +21,7 @@ export default function About() {
         ref={register}
         className="reveal mx-auto w-full max-w-content px-5 sm:px-8"
       >
-        <div className="max-w-[780px]">
+        <div className="max-w-[960px]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sage">
             About
           </p>
@@ -34,12 +34,10 @@ export default function About() {
           <div className="mt-10 grid gap-10 md:grid-cols-5">
             <div className="flex flex-col gap-5 md:col-span-3">
               <p className="text-base leading-[1.8] text-muted">
-                I’m a third-year B.Tech Computer Science &amp; Business Systems
+                I’m a final-year B.Tech Computer Science &amp; Business Systems
                 student at Bharati Vidyapeeth (DU) College of Engineering, Pune.
-                I currently serve as CIO at GreenFlag — an India-first dating
-                startup focused on verified profiles and intentional connections
-                — where I lead all technical architecture and engineering
-                decisions. I’m also interning at D.R.E.A.M. Labs.
+                I’m co-founder and CIO of GreenFlag, an early-stage startup, where I
+                lead technical architecture and engineering decisions.
               </p>
               <p className="text-base leading-[1.8] text-muted">
                 I build across the full stack: production web apps, systems
@@ -50,7 +48,7 @@ export default function About() {
                 study.
               </p>
               <p className="text-base leading-[1.8] text-muted">
-                Previously a Research &amp; Engineering Intern at NTPC Limited.
+                Previously interned at NTPC Limited and D.R.E.A.M AI Labs.
                 SIH’24 winner. Open to internship and freelance collaborations
                 with early-stage teams.
               </p>

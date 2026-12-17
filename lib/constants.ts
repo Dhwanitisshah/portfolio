@@ -20,9 +20,9 @@ export const COLORS = {
   /** Muted gray. */
   textSecondary: "#4A4A4A",
   /** Sage green — links, hovers, accents. */
-  accentPrimary: "#6B8E73",
+  accentPrimary: "#557760",
   /** Sage green, deepened for hover/active. */
-  accentPrimaryDark: "#5A7A62",
+  accentPrimaryDark: "#46654F",
   /** Warm brown — badges, details. */
   accentSecondary: "#8B7355",
   /** Warm brown, deepened for hover/active. */
@@ -61,7 +61,7 @@ export const SITE = {
   monogram: "DS",
   title: "Dhwanit Shah — Full-Stack Engineer & CS Student",
   description:
-    "B.Tech CS student at Bharati Vidyapeeth (DU), Pune. Full-stack engineer building across web, ML, and systems. SIH'24 Winner. Open to internship and freelance opportunities.",
+    "Final-year B.Tech CS student at Bharati Vidyapeeth (DU), Pune. Full-stack engineer building across web, ML, and systems. SIH'24 Winner, co-founder & CIO at GreenFlag. Open to internships.",
   /** Override with NEXT_PUBLIC_SITE_URL if the deployment moves. */
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -88,6 +88,7 @@ export const NAV_ITEMS = [
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
+  { label: "Leadership", href: "/#leadership" },
   { label: "Skills", href: "/#skills" },
   { label: "Contact", href: "/#contact" },
 ] as const;
@@ -95,4 +96,4 @@ export const NAV_ITEMS = [
 export type NavItem = (typeof NAV_ITEMS)[number];
 
 /** Served from `public/assets`. */
-export const RESUME_URL = "/assets/resume.pdf";
+export const RESUME_URL = "/assets/Dhwanit-Shah-Resume.pdf";

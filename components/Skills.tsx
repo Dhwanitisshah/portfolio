@@ -13,7 +13,7 @@ export default function Skills() {
         ref={register}
         className="reveal mx-auto w-full max-w-content px-5 sm:px-8"
       >
-        <div className="max-w-[780px]">
+        <div className="max-w-[960px]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sage">
             Skills
           </p>

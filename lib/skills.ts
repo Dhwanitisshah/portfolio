@@ -28,13 +28,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     category: "ML & AI",
     skills: [
       "PyTorch",
-      "MobileNetV3",
-      "Grad-CAM",
-      "LIME",
-      "DistilBERT",
-      "BiLSTM",
       "Scikit-learn",
-      "Groq LLM",
+      "NLP / Transformers",
+      "Computer Vision",
+      "Explainable AI",
+      "LLM APIs",
     ],
   },
   {

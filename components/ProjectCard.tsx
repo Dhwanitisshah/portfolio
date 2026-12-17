@@ -11,6 +11,7 @@ import type { Project, ProjectStatus } from "@/lib/projects";
 const STATUS_STYLES: Record<ProjectStatus, string> = {
   "Production-ready": "bg-[#e8f5e9] text-[#2e7d32]",
   Deployed: "bg-[#e3f2fd] text-[#1565c0]",
+  "Working prototype": "bg-[#f1f3f4] text-[#4b5563]",
   "In Progress": "bg-[#fff8e1] text-[#b45309]",
   "Research Paper in Progress": "bg-[#f3e5f5] text-[#6a1b9a]",
 };

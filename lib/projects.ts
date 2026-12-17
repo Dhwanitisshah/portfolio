@@ -2,6 +2,7 @@
 export type ProjectStatus =
   | "Production-ready"
   | "Deployed"
+  | "Working prototype"
   | "In Progress"
   | "Research Paper in Progress";
 
@@ -58,19 +59,19 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "setu",
-    title: "Setu — DPDP-Compliant Clinic Triage Companion",
+    title: "Setu — DPDP-Focused Clinic Triage Companion",
     role: "Lead Developer",
-    stack: ["Next.js 15", "TypeScript", "Supabase", "FastAPI", "Groq LLM"],
+    stack: ["Next.js 15", "TypeScript", "Supabase", "Groq LLM"],
     description:
-      "Production-grade multi-tenant triage platform for India's small clinics. Integrates the clinical NEWS2 scoring standard with a deterministic rules engine and an async AI summary layer.",
+      "Multi-tenant triage app for India's small clinics. Applies the clinical NEWS2 scoring standard through a deterministic rules engine. An async AI summary layer is built but switched off for real patient data.",
     highlights: [
-      "Full DPDP Act compliance — consent lifecycle, two-step patient erasure, data export, audit-log tombstones",
-      "Real-time queue with 616ms propagation, single-use SHA-256 doctor share links",
+      "Patient data rights built in — consent withdrawal, two-step erasure, data export, audit-log tombstones",
+      "Real-time patient queue, plus single-use doctor share links whose tokens are stored only as SHA-256 hashes",
       "Vitest suite plus a 32-check RLS isolation script run against real signed-in sessions",
     ],
     github: "https://github.com/Dhwanitisshah/setu-triage",
     demo: null,
-    status: "Production-ready",
+    status: "Working prototype",
     image: "/assets/setu-preview.jpg",
   },
   {
